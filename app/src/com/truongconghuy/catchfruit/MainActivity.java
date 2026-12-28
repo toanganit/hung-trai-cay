@@ -51,7 +51,7 @@ public class MainActivity extends Activity {
         static final int MENU = 0, PLAY = 1, PAUSE = 2, OVER = 3, HELP = 4;
         static final float W = 720f;
         static final int[] POINTS = {10, 10, 15, 20, 30, 15, 50, 0, 0, 0};
-        static final String[] NAMES = {"Táo", "Cam", "Chuối", "Nho", "Dưa hấu", "Dâu", "Táo vàng", "Bom", "Tim", "Đồng hồ"};
+        static final String[] NAMES = {"Táo", "Cam", "Chuối", "Nho", "Dưa hấu", "Dâu", "Táo vàng", "Bom", "Tim", "Sao x2"};
 
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Random rnd = new Random();
@@ -67,7 +67,7 @@ public class MainActivity extends Activity {
         private float H = 1280f, scale = 1f, time = 0f;
         private float basketX = W / 2, basketTarget = W / 2, basketTilt = 0, squash = 0;
         private int score, combo, bestCombo, lives, caughtCount, level, highScore;
-        private float timeLeft, spawnTimer, elapsed, shake, flashRed;
+        private float spawnTimer, elapsed, shake, flashRed, starTimer;
         private boolean newRecord, soundOn = true, dragging;
         private float dragOffset;
 
@@ -104,7 +104,7 @@ public class MainActivity extends Activity {
         private void startGame() {
             fruits.clear(); parts.clear(); texts.clear();
             score = 0; combo = 0; bestCombo = 0; lives = 3; caughtCount = 0; level = 1;
-            timeLeft = 60f; spawnTimer = 0.4f; elapsed = 0; shake = 0; flashRed = 0;
+            spawnTimer = 0.4f; elapsed = 0; shake = 0; flashRed = 0; starTimer = 0;
             basketX = basketTarget = W / 2; newRecord = false;
             state = PLAY;
             tone(660, 90); tone(880, 120);
@@ -130,8 +130,8 @@ public class MainActivity extends Activity {
             f.r = (f.type == 4) ? 46 : 38;
             f.x = 60 + rnd.nextFloat() * (W - 120);
             f.y = -60;
-            float base = 300 + level * 42;
-            f.vy = base + rnd.nextFloat() * 170;
+            float base = 300 + level * 58;
+            f.vy = base + rnd.nextFloat() * 150;
             f.vx = (rnd.nextFloat() - 0.5f) * 40;
             f.rot = rnd.nextFloat() * 360;
             f.vr = (rnd.nextFloat() - 0.5f) * 90;
@@ -187,9 +187,15 @@ public class MainActivity extends Activity {
             if (state != PLAY) return;
 
             elapsed += dt;
-            timeLeft -= dt;
-            level = 1 + (int) (elapsed / 18f);
-            if (timeLeft <= 0) { timeLeft = 0; endGame(); return; }
+            if (starTimer > 0) starTimer = Math.max(0, starTimer - dt);
+            // Cap do theo DIEM: cu 150 diem len 1 cap, trai roi nhanh ro ret
+            // va ra day hon. Chi mot dieu kien ket thuc duy nhat: het mang.
+            int newLevel = 1 + score / 150;
+            if (newLevel > level) {
+                level = newLevel;
+                floatText(W / 2, 300, "CẤP " + level + " — NHANH HƠN!", Color.rgb(220, 90, 20));
+                tone(880, 110); tone(1174, 150);
+            }
 
             // gio dua theo muc tieu, nghieng theo van toc
             float prev = basketX;
@@ -199,13 +205,13 @@ public class MainActivity extends Activity {
             basketTilt += (clamp(vel / 2600f, -0.28f, 0.28f) - basketTilt) * Math.min(1f, dt * 10f);
 
             spawnTimer -= dt;
-            float interval = Math.max(0.42f, 0.95f - level * 0.07f);
+            float interval = Math.max(0.34f, 0.92f - level * 0.055f);
             if (spawnTimer <= 0) { spawn(); spawnTimer = interval * (0.75f + rnd.nextFloat() * 0.5f); }
 
             float basketY = H - 285;
             for (Iterator<Fruit> it = fruits.iterator(); it.hasNext();) {
                 Fruit f = it.next();
-                f.vy += 130 * dt; // trong luc nhe: roi nhanh dan (Physics 2D)
+                f.vy += (110 + level * 22) * dt; // trong luc tang theo cap
                 f.x += f.vx * dt; f.y += f.vy * dt; f.rot += f.vr * dt;
                 if (f.x < 45) { f.x = 45; f.vx = Math.abs(f.vx); }
                 if (f.x > W - 45) { f.x = W - 45; f.vx = -Math.abs(f.vx); }
@@ -245,14 +251,14 @@ public class MainActivity extends Activity {
                 return;
             }
             if (f.type == 9) {
-                timeLeft = Math.min(99f, timeLeft + 5f);
-                floatText(basketX, basketY - 110, "+5 giây", Color.rgb(30, 140, 220));
-                burst(f.x, basketY, Color.rgb(90, 190, 255), 18); tone(784, 120);
+                starTimer = 10f;
+                floatText(basketX, basketY - 110, "SAO x2 ĐIỂM!", Color.rgb(230, 150, 0));
+                burst(f.x, basketY, Color.rgb(255, 200, 50), 24); tone(1046, 110); tone(1568, 150);
                 return;
             }
             combo++; bestCombo = Math.max(bestCombo, combo); caughtCount++;
             int mult = 1 + Math.min(4, combo / 6); // combo 6+ -> x2 ... toi da x5
-            int gain = POINTS[f.type] * mult;
+            int gain = POINTS[f.type] * mult * (starTimer > 0 ? 2 : 1);
             score += gain;
             burst(f.x, basketY, fruitColor(f.type), f.type == 6 ? 30 : 16);
             floatText(f.x, basketY - 95, "+" + gain + (mult > 1 ? "  x" + mult : ""),
@@ -417,9 +423,9 @@ public class MainActivity extends Activity {
                 "   điểm nhân tối đa x5.",
                 "• Tránh BOM: mất 1 mạng.",
                 "• Làm rơi trái cây: mất 1 mạng.",
-                "• Tim +1 mạng • Đồng hồ +5 giây.",
-                "• Bạn có 60 giây và 3 mạng.",
-                "• Càng chơi lâu, trái rơi càng nhanh!",
+                "• Tim +1 mạng • Sao vàng x2 điểm 10 giây.",
+                "• Bạn có 3 mạng, chơi đến khi hết mạng.",
+                "• Điểm càng cao, cấp càng cao, trái rơi càng nhanh!",
             };
             for (int i = 0; i < lines.length; i++)
                 text(c, lines[i], 105, 350 + i * 58, 31, Color.rgb(60, 50, 40), false, Paint.Align.LEFT);
@@ -433,14 +439,16 @@ public class MainActivity extends Activity {
             // thoi gian
             p.setColor(Color.argb(205, 255, 252, 244));
             c.drawRoundRect(new RectF(312, 18, 532, 104), 24, 24, p);
-            int tcol = timeLeft <= 10 ? Color.rgb(215, 40, 40) : Color.rgb(35, 110, 170);
-            text(c, (int) Math.ceil(timeLeft) + " giây", 422, 74, 40, tcol, true, Paint.Align.CENTER);
+            int mm = (int) elapsed / 60, ss = (int) elapsed % 60;
+            text(c, mm + ":" + (ss < 10 ? "0" : "") + ss, 422, 74, 40, Color.rgb(35, 110, 170), true, Paint.Align.CENTER);
             // mang + cap do + combo
             StringBuilder hearts = new StringBuilder();
             for (int i = 0; i < Math.max(0, lives); i++) hearts.append("♥ ");
             text(c, hearts.toString(), 30, 158, 40, Color.rgb(230, 50, 80), true, Paint.Align.LEFT);
             text(c, "Cấp " + level, 690, 158, 32, Color.rgb(90, 60, 25), true, Paint.Align.RIGHT);
-            if (combo >= 3)
+            if (starTimer > 0)
+                text(c, "SAO x2  " + (int) Math.ceil(starTimer) + "s", W / 2, 160, 38, Color.rgb(230, 150, 0), true, Paint.Align.CENTER);
+            else if (combo >= 3)
                 text(c, "COMBO x" + combo, W / 2, 160, 38, Color.rgb(235, 120, 20), true, Paint.Align.CENTER);
             // nut tam dung / am thanh
             p.setColor(Color.argb(215, 255, 252, 244));
@@ -464,11 +472,11 @@ public class MainActivity extends Activity {
         private void drawOver(Canvas c) {
             p.setColor(Color.argb(140, 20, 30, 20)); c.drawRect(0, 0, W, H, p);
             panel(c, new RectF(80, 300, 640, 1130));
-            text(c, "HẾT GIỜ!", W / 2, 415, 60, Color.rgb(200, 70, 35), true, Paint.Align.CENTER);
+            text(c, "HẾT MẠNG!", W / 2, 415, 60, Color.rgb(200, 70, 35), true, Paint.Align.CENTER);
             if (newRecord) text(c, "★ KỶ LỤC MỚI! ★", W / 2, 478, 38, Color.rgb(235, 150, 0), true, Paint.Align.CENTER);
             text(c, "Điểm của bạn", W / 2, 560, 34, Color.rgb(110, 90, 60), false, Paint.Align.CENTER);
             text(c, String.valueOf(score), W / 2, 655, 92, Color.rgb(35, 110, 45), true, Paint.Align.CENTER);
-            text(c, "Trái đã hứng: " + caughtCount + "   •   Combo cao nhất: x" + bestCombo, W / 2, 725, 30, Color.rgb(70, 60, 45), false, Paint.Align.CENTER);
+            text(c, "Trái đã hứng: " + caughtCount + "  •  Combo cao nhất: x" + bestCombo + "  •  Cấp " + level, W / 2, 725, 30, Color.rgb(70, 60, 45), false, Paint.Align.CENTER);
             text(c, "Điểm cao nhất: " + highScore, W / 2, 778, 32, Color.rgb(90, 60, 25), true, Paint.Align.CENTER);
             button(c, btnAgain, "CHƠI LẠI", Color.rgb(60, 170, 70));
             button(c, btnMenu, "VỀ MENU", Color.rgb(120, 130, 140));
@@ -662,15 +670,24 @@ public class MainActivity extends Activity {
                     p.setColor(Color.argb(170, 255, 255, 255)); c.drawCircle(-r * 0.42f, -r * 0.35f, 9, p);
                     break;
                 }
-                default: { // dong ho
-                    p.setColor(Color.argb(80, 90, 190, 255)); c.drawCircle(0, 0, r + 14, p);
-                    p.setColor(Color.WHITE); c.drawCircle(0, 0, r, p);
-                    p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(9); p.setColor(Color.rgb(35, 120, 200));
-                    c.drawCircle(0, 0, r - 4, p);
-                    p.setStrokeWidth(8); p.setStrokeCap(Paint.Cap.ROUND); p.setColor(Color.rgb(40, 50, 70));
-                    c.drawLine(0, 0, 0, -r * 0.58f, p); c.drawLine(0, 0, r * 0.45f, r * 0.18f, p);
+                default: { // sao vang x2 diem
+                    p.setColor(Color.argb(90, 255, 205, 60)); c.drawCircle(0, 0, r + 16, p);
+                    Path sp = new Path();
+                    for (int i = 0; i < 10; i++) {
+                        double a = -Math.PI / 2 + i * Math.PI / 5;
+                        float rr = (i % 2 == 0) ? r + 6 : r * 0.48f;
+                        float px = (float) Math.cos(a) * rr, py = (float) Math.sin(a) * rr;
+                        if (i == 0) sp.moveTo(px, py); else sp.lineTo(px, py);
+                    }
+                    sp.close();
+                    p.setColor(Color.rgb(255, 190, 35)); c.drawPath(sp, p);
+                    p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4); p.setColor(Color.rgb(205, 140, 20));
+                    c.drawPath(sp, p); p.setStyle(Paint.Style.FILL);
+                    p.setColor(Color.rgb(120, 80, 10));
+                    c.drawCircle(-9, -3, 4, p); c.drawCircle(10, -3, 4, p);
+                    p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4); p.setColor(Color.rgb(160, 105, 20));
+                    c.drawArc(new RectF(-10, 2, 11, 20), 15, 150, false, p);
                     p.setStyle(Paint.Style.FILL);
-                    p.setColor(Color.rgb(220, 60, 60)); c.drawCircle(0, 0, 7, p);
                     break;
                 }
             }

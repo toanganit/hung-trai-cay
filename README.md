@@ -3,10 +3,11 @@
 Game kết thúc môn của em — Trương Công Huy, VTC Academy.
 Thầy gợi ý làm game catch the fruit trên mobile nên em làm theo đúng đề tài này.
 
-Cách chơi: kéo ngón tay cho cậu bé chạy qua lại hứng trái cây rơi trong 60 giây.
+Cách chơi: kéo ngón tay cho cậu bé chạy qua lại hứng trái cây rơi, chơi đến khi hết 3 mạng.
 Táo/cam 10 điểm, chuối/dâu 15, nho 20, dưa hấu 30, táo vàng 50.
 Hứng liên tiếp thì combo nhân điểm (tối đa x5). Né bom, đừng để rơi trái,
-nhặt tim để +1 mạng, đồng hồ để +5 giây. Chơi càng lâu trái rơi càng nhanh.
+nhặt tim để +1 mạng, sao vàng để nhân đôi điểm trong 10 giây.
+Điểm càng cao cấp càng cao (cứ 150 điểm lên 1 cấp), trái rơi càng nhanh và dày hơn.
 
 ## File trong repo
 - `app/src/.../MainActivity.java` — vòng lặp game, vẽ, chạm, tính điểm

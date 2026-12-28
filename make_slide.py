@@ -44,10 +44,10 @@ notes(s,"Kính chào thầy và các bạn. Em là Trương Công Huy. Sản ph�
 #2 overview
 s=slide("Sản phẩm của em","TỔNG QUAN")
 bullets(s,[("Thể loại: ","game hứng trái cây 2D trên điện thoại, màn hình dọc, chơi một tay bằng cảm ứng."),
-("Mục tiêu: ","kéo giỏ hứng trái cây rơi trong 60 giây để ghi điểm cao nhất."),
+("Mục tiêu: ","kéo giỏ hứng trái cây rơi, chơi đến khi hết mạng để ghi điểm cao nhất."),
 ("Hoàn chỉnh khép kín: ","menu → hướng dẫn → chơi → tạm dừng → kết thúc → chơi lại, có lưu điểm cao."),
 ("Nộp kèm: ","link repo Git, slide báo cáo và APK cài trực tiếp trên Android.")])
-notes(s,"Game nhỏ nhưng hoàn chỉnh trọn vòng đời: có menu, hướng dẫn, gameplay, tạm dừng, màn hình kết thúc và lưu điểm cao. Người chơi kéo giỏ hứng trái trong 60 giây.")
+notes(s,"Game nhỏ nhưng hoàn chỉnh trọn vòng đời: có menu, hướng dẫn, gameplay, tạm dừng, màn hình kết thúc và lưu điểm cao. Người chơi kéo giỏ hứng trái đến khi hết 3 mạng.")
 #3 lessons
 s=slide("Nội dung đã học trong môn (28 bài)","KIẾN THỨC NỀN TẢNG")
 bullets(s,[("Bài 01–06 · Lập trình C#: ","Intro, Game Overview, C# cơ bản và OOP."),
@@ -68,9 +68,9 @@ s=slide("Luật chơi & hệ thống điểm","GAMEPLAY")
 bullets(s,[("Trái cây: ","Táo/Cam 10 điểm, Chuối/Dâu 15, Nho 20, Dưa hấu 30, Táo vàng 50."),
 ("Combo: ","hứng liên tiếp không rơi để nhân điểm, tối đa x5."),
 ("Nguy hiểm: ","hứng bom mất 1 mạng; làm rơi trái cây cũng mất 1 mạng. Có 3 mạng."),
-("Vật phẩm hỗ trợ: ","Tim +1 mạng, Đồng hồ +5 giây."),
-("Độ khó tăng dần: ","càng chơi lâu trái rơi càng nhanh và dày hơn theo cấp độ.")])
-notes(s,"Luật chơi đơn giản nhưng có chiều sâu: 6 loại trái điểm khác nhau, combo nhân điểm tới x5, bom và rơi trái làm mất mạng, tim và đồng hồ hỗ trợ, độ khó tăng theo thời gian.")
+("Vật phẩm hỗ trợ: ","Tim +1 mạng, Sao vàng nhân đôi điểm 10 giây."),
+("Độ khó tăng dần: ","điểm càng cao cấp càng cao (150 điểm/cấp), trái rơi càng nhanh và dày hơn.")])
+notes(s,"Luật chơi đơn giản nhưng có chiều sâu: 6 loại trái điểm khác nhau, combo nhân điểm tới x5, bom và rơi trái làm mất mạng, tim và sao x2 hỗ trợ, độ khó tăng theo điểm.")
 #6 screenshots
 s=slide("Hình ảnh chơi game trên mobile","GAMEPLAY")
 for name,cp,x in [("menu.jpg","Menu chính",1.1),("gameplay.jpg","Đang chơi: HUD, combo, bom",4.95),("gameover.jpg","Kết thúc & điểm cao",8.8)]:
@@ -81,14 +81,14 @@ notes(s,"Ba màn hình chính của game trên điện thoại: menu, gameplay v
 s=slide("Điều khiển, hiệu ứng & âm thanh","TRẢI NGHIỆM MOBILE")
 bullets(s,[("Điều khiển cảm ứng: ","kéo ngón tay, giỏ bám theo mượt và nghiêng theo hướng di chuyển; nút tạm dừng và bật/tắt âm thanh."),
 ("Hiệu ứng: ","hạt màu khi hứng trái, nổ khi chạm bom, rung màn hình, chữ điểm bay lên, giỏ nảy khi hứng."),
-("Âm thanh: ","tiếng hứng trái cao dần theo combo, tiếng bom, tim, đồng hồ và kết thúc game."),
+("Âm thanh: ","tiếng hứng trái cao dần theo combo, tiếng bom, tim, sao x2, lên cấp và kết thúc game."),
 ("Lưu trữ: ","điểm cao nhất và cài đặt âm thanh được lưu trên máy.")],size=20)
 notes(s,"Phần trải nghiệm mobile gồm điều khiển kéo mượt, hiệu ứng hạt, rung khi nổ bom, âm thanh phản hồi theo hành động và lưu điểm cao trên máy.")
 #8 build test
 s=slide("Build APK & kiểm thử","DEPLOY")
 bullets(s,[("APK bản nộp: ","Hung-Trai-Cay-CatchTheFruit.apk, cài trực tiếp trên Android (từ Android 8.0), màn hình dọc."),
 ("Đã kiểm tra: ","biên dịch, đóng gói, ký APK và xác minh chữ ký; rà soát toàn bộ luồng Menu → Chơi → Tạm dừng → Kết thúc → Chơi lại."),
-("Kiểm thử chơi tay: ","nút bấm, kéo giỏ, hứng/rơi trái, bom, tim, đồng hồ, hết giờ, hết mạng, lưu điểm cao."),
+("Kiểm thử chơi tay: ","nút bấm, kéo giỏ, hứng/rơi trái, bom, tim, sao x2, lên cấp, hết mạng, lưu điểm cao."),
 ("Repo Git: ","source code kèm hướng dẫn build để thầy kiểm tra.")],size=20)
 notes(s,"Theo bài Deploy Store em build APK hoàn chỉnh, đã ký và xác minh. Em kiểm thử toàn bộ luồng chơi: nút bấm, điều khiển, các loại vật phẩm, điều kiện thắng thua và lưu điểm.")
 #9 limitations
@@ -100,7 +100,7 @@ notes(s,"Hạn chế em nói rõ: chưa AdsMob, chưa lên store, chưa online. 
 #10 conclusion
 s=slide("Kết luận","TỔNG KẾT")
 bullets(s,[("Đã vận dụng ","kiến thức toàn môn vào một game mobile hoàn chỉnh, chơi được thật."),
-("Sản phẩm nộp kèm: ","link repo Git, slide báo cáo và APK."),
+("Sản phẩm nộp kèm: ","repo github.com/toanganit/hung-trai-cay, slide báo cáo và APK."),
 ("Em cảm ơn thầy ","và các bạn đã lắng nghe. Em sẵn sàng demo trực tiếp và trả lời câu hỏi.")],size=22,gap=16)
 notes(s,"Kết luận: sản phẩm vận dụng kiến thức toàn môn và có APK chạy thật. Em cảm ơn thầy và các bạn, xin phép demo trực tiếp trên điện thoại.")
 #11 appendix
