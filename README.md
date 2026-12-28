@@ -1,7 +1,6 @@
 # Game Hứng Trái Cây
 
 Bài kết môn Unity của em - Trương Công Huy, VTC Academy.
-Thầy gợi ý làm catch the fruit trên mobile nên em làm game này.
 
 ## Cách chơi
 Kéo tay qua lại cho nhân vật chạy hứng trái cây rơi xuống.
