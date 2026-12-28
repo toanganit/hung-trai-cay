@@ -1,0 +1,4 @@
+out/
+app/classes/
+app/dex/
+*.idsig

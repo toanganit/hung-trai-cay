@@ -1,0 +1,23 @@
+# Hứng Trái Cây (Catch the Fruit)
+
+Game kết thúc môn của em — Trương Công Huy, VTC Academy.
+Thầy gợi ý làm game catch the fruit trên mobile nên em làm theo đúng đề tài này.
+
+Cách chơi: kéo ngón tay cho cậu bé chạy qua lại hứng trái cây rơi trong 60 giây.
+Táo/cam 10 điểm, chuối/dâu 15, nho 20, dưa hấu 30, táo vàng 50.
+Hứng liên tiếp thì combo nhân điểm (tối đa x5). Né bom, đừng để rơi trái,
+nhặt tim để +1 mạng, đồng hồ để +5 giây. Chơi càng lâu trái rơi càng nhanh.
+
+## File trong repo
+- `app/src/.../MainActivity.java` — vòng lặp game, vẽ, chạm, tính điểm
+- `app/src/.../Models.java` — trái cây, hạt hiệu ứng, chữ điểm bay
+- `app/src/.../SoundManager.java` — âm thanh tự tổng hợp, không dùng file mp3
+- `Hung-Trai-Cay-CatchTheFruit.apk` — bản build cài trên Android 8.0+
+- Slide báo cáo kết môn (.pptx)
+
+## Ghi chú lúc làm
+- Ban đầu giỏ đi theo tay bị giật, em sửa bằng cách cho giỏ đuổi theo vị trí
+  chạm dần dần thay vì nhảy thẳng tới, nhìn mượt hơn hẳn.
+- Bom lúc đầu ra nhiều quá chơi rất ức chế, em giảm tỉ lệ xuống khoảng 10%.
+- Nhân vật cầm giỏ vẽ sau cùng, chân bước theo tốc độ chạy của giỏ.
+- Chưa làm: quảng cáo AdsMob, bảng xếp hạng online, đưa lên store.
