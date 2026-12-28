@@ -46,7 +46,8 @@ s=slide("Sản phẩm của em","TỔNG QUAN")
 bullets(s,[("Thể loại: ","game hứng trái cây 2D trên điện thoại, màn hình dọc, chơi một tay bằng cảm ứng."),
 ("Mục tiêu: ","kéo giỏ hứng trái cây rơi, chơi đến khi hết mạng để ghi điểm cao nhất."),
 ("Hoàn chỉnh khép kín: ","menu → hướng dẫn → chơi → tạm dừng → kết thúc → chơi lại, có lưu điểm cao."),
-("Nộp kèm: ","link repo Git, slide báo cáo và APK cài trực tiếp trên Android.")])
+("Công nghệ: ","Unity + C#, scene Main, script GameManager/BasketController/Fruit/SoundManager, Rigidbody2D + Collider2D, Canvas UI."),
+("Nộp kèm: ","link repo Git chứa project Unity, slide báo cáo và APK cài trực tiếp trên Android.")])
 notes(s,"Game nhỏ nhưng hoàn chỉnh trọn vòng đời: có menu, hướng dẫn, gameplay, tạm dừng, màn hình kết thúc và lưu điểm cao. Người chơi kéo giỏ hứng trái đến khi hết 3 mạng.")
 #3 lessons
 s=slide("Nội dung đã học trong môn (28 bài)","KIẾN THỨC NỀN TẢNG")
