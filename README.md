@@ -1,39 +1,34 @@
-# Hứng Trái Cây (Catch the Fruit) - Trương Công Huy, VTC Academy
+# Game Hứng Trái Cây
 
-Game mobile màn hình dọc làm bằng **Unity + C#** cho buổi kết môn.
-Project Unity nằm ở thư mục `UnityProject/`:
+Bài kết môn Unity của em - Trương Công Huy, VTC Academy.
+Thầy gợi ý làm catch the fruit trên mobile nên em làm game này.
 
-- `UnityProject/Assets/Scenes/Main.unity` - scene chính (Main Camera + GameManager)
-- `UnityProject/Assets/Scripts/GameManager.cs` - trạng thái game, điểm, combo, cấp, rank, UI
-- `UnityProject/Assets/Scripts/BasketController.cs` - kéo cảm ứng/chuột điều khiển nhân vật
-- `UnityProject/Assets/Scripts/Fruit.cs` - trái rơi bằng Rigidbody2D + Collider2D trigger
-- `UnityProject/Assets/Scripts/SoundManager.cs` - nhạc sảnh/nhạc trong trận + hiệu ứng tự tổng hợp
-- `UnityProject/Assets/Scripts/SpriteFactory.cs` - vẽ sprite trái cây/nhân vật bằng Texture2D
+## Cách chơi
+Kéo tay qua lại cho nhân vật chạy hứng trái cây rơi xuống.
+Hứng trúng được điểm, để rơi mất 1 mạng, có 3 mạng thôi.
+Bom thì né ra, hứng trúng cũng mất mạng.
+Tim là +1 mạng, sao vàng nhân đôi điểm 10 giây.
+Cứ 400 điểm lên 1 cấp, cấp càng cao trái rơi càng nhanh.
+Hứng liên tiếp được combo nhân điểm, tối đa x5.
 
-Cách mở: Unity Hub -> Add project -> chọn thư mục `UnityProject` -> mở scene
-`Assets/Scenes/Main.unity` -> bấm Play. Build APK: File -> Build Settings ->
-Android -> Build. APK chơi ngay nộp kèm riêng qua Drive.
+Điểm xếp rank: Đồng, Bạc 500, Vàng 1200, Bạch Kim 2200,
+Kim Cương 3500, Cao Thủ 5000, Thách Đấu 7000.
+Có nhạc ở menu với trong game, bấm nút nốt nhạc để tắt.
 
----
-Game kết thúc môn của em — Trương Công Huy, VTC Academy.
-Thầy gợi ý làm game catch the fruit trên mobile nên em làm theo đúng đề tài này.
+## Mở project
+Mở Unity Hub, Add project rồi chọn thư mục UnityProject.
+Mở scene Assets/Scenes/Main.unity rồi bấm Play là chơi được.
+Build APK thì File > Build Settings > Android > Build.
 
-Cách chơi: kéo ngón tay cho cậu bé chạy qua lại hứng trái cây rơi, chơi đến khi hết 3 mạng.
-Táo/cam 10 điểm, chuối/dâu 15, nho 20, dưa hấu 30, táo vàng 50.
-Hứng liên tiếp thì combo nhân điểm (tối đa x5). Né bom, đừng để rơi trái,
-nhặt tim để +1 mạng, sao vàng để nhân đôi điểm trong 10 giây.
-Điểm càng cao cấp càng cao (cứ 400 điểm lên 1 cấp), trái rơi càng nhanh và dày hơn.
-Điểm mỗi ván xếp rank: Đồng, Bạc (500), Vàng (1200), Bạch Kim (2200),
-Kim Cương (3500), Cao Thủ (5000), Thách Đấu (7000). Rank cao nhất được lưu lại.
-Có nhạc sảnh ở menu và nhạc trong trận nhẹ nhàng, tắt/bật bằng nút nốt nhạc.
+## Script chính
+- GameManager.cs: điểm, mạng, combo, cấp, rank, sinh trái cây
+- BasketController.cs: kéo tay điều khiển nhân vật
+- Fruit.cs: trái rơi, va chạm với giỏ
+- SoundManager.cs: nhạc với tiếng hiệu ứng
+- SpriteFactory.cs: vẽ hình trái cây, nhân vật
 
-## File trong repo
-- `UnityProject/` — toàn bộ source game Unity (scene + script C#)
-- APK build sẵn và slide báo cáo em nộp kèm riêng (Android 8.0+)
-
-## Ghi chú lúc làm
-- Ban đầu giỏ đi theo tay bị giật, em sửa bằng cách cho giỏ đuổi theo vị trí
-  chạm dần dần thay vì nhảy thẳng tới, nhìn mượt hơn hẳn.
-- Bom lúc đầu ra nhiều quá chơi rất ức chế, em giảm tỉ lệ xuống khoảng 10%.
-- Nhân vật cầm giỏ vẽ sau cùng, chân bước theo tốc độ chạy của giỏ.
-- Chưa làm: quảng cáo AdsMob, bảng xếp hạng online, đưa lên store.
+## Ghi chú
+Lúc đầu giỏ chạy theo tay bị giật nên em cho nó đuổi theo từ từ.
+Bom ra nhiều quá chơi bực nên em giảm xuống còn khoảng 10%.
+Chưa làm được: quảng cáo, bảng xếp hạng online, đưa lên store.
+APK với slide em nộp kèm riêng ạ.
