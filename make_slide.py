@@ -82,7 +82,7 @@ notes(s,"Ba màn hình chính của game trên điện thoại: menu, gameplay v
 s=slide("Điều khiển, hiệu ứng & âm thanh","TRẢI NGHIỆM MOBILE")
 bullets(s,[("Điều khiển cảm ứng: ","kéo ngón tay, giỏ bám theo mượt và nghiêng theo hướng di chuyển; nút tạm dừng và bật/tắt âm thanh."),
 ("Hiệu ứng: ","hạt màu khi hứng trái, nổ khi chạm bom, rung màn hình, chữ điểm bay lên, giỏ nảy khi hứng."),
-("Âm thanh: ","nhạc sảnh ở menu, nhạc trong trận nhanh dần theo cấp độ; tiếng hứng trái cao dần theo combo, bom, tim, sao x2, lên cấp."),
+("Âm thanh: ","nhạc sảnh ở menu, nhạc trong trận nhẹ nhàng; tiếng hứng trái cao dần theo combo, bom, tim, sao x2, lên cấp."),
 ("Lưu trữ: ","điểm cao nhất và cài đặt âm thanh được lưu trên máy.")],size=20)
 notes(s,"Phần trải nghiệm mobile gồm điều khiển kéo mượt, hiệu ứng hạt, rung khi nổ bom, âm thanh phản hồi theo hành động và lưu điểm cao trên máy.")
 #8 build test

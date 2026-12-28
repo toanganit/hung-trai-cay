@@ -10,7 +10,7 @@ nhặt tim để +1 mạng, sao vàng để nhân đôi điểm trong 10 giây.
 Điểm càng cao cấp càng cao (cứ 400 điểm lên 1 cấp), trái rơi càng nhanh và dày hơn.
 Điểm mỗi ván xếp rank: Đồng, Bạc (500), Vàng (1200), Bạch Kim (2200),
 Kim Cương (3500), Cao Thủ (5000), Thách Đấu (7000). Rank cao nhất được lưu lại.
-Có nhạc sảnh ở menu và nhạc trong trận nhanh dần theo cấp độ, tắt/bật bằng nút nốt nhạc.
+Có nhạc sảnh ở menu và nhạc trong trận nhẹ nhàng, tắt/bật bằng nút nốt nhạc.
 
 ## File trong repo
 - `app/src/.../MainActivity.java` — vòng lặp game, vẽ, chạm, tính điểm
