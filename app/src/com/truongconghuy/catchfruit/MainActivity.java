@@ -52,6 +52,12 @@ public class MainActivity extends Activity {
         static final float W = 720f;
         static final int[] POINTS = {10, 10, 15, 20, 30, 15, 50, 0, 0, 0};
         static final String[] NAMES = {"Táo", "Cam", "Chuối", "Nho", "Dưa hấu", "Dâu", "Táo vàng", "Bom", "Tim", "Sao x2"};
+        // Rank theo diem cua mot van: Đồng -> Thách Đấu
+        static final int[] RANK_AT = {0, 500, 1200, 2200, 3500, 5000, 7000};
+        static final String[] RANK_NAME = {"Đồng", "Bạc", "Vàng", "Bạch Kim", "Kim Cương", "Cao Thủ", "Thách Đấu"};
+        static final int[] RANK_COLOR = {
+            Color.rgb(176, 115, 64), Color.rgb(150, 160, 170), Color.rgb(232, 170, 30),
+            Color.rgb(90, 190, 200), Color.rgb(70, 140, 235), Color.rgb(150, 80, 220), Color.rgb(225, 55, 55)};
 
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Random rnd = new Random();
@@ -66,7 +72,7 @@ public class MainActivity extends Activity {
         private int state = MENU;
         private float H = 1280f, scale = 1f, time = 0f;
         private float basketX = W / 2, basketTarget = W / 2, basketTilt = 0, squash = 0;
-        private int score, combo, bestCombo, lives, caughtCount, level, highScore;
+        private int score, combo, bestCombo, lives, caughtCount, level, highScore, bestRankScore;
         private float spawnTimer, elapsed, shake, flashRed, starTimer;
         private boolean newRecord, soundOn = true, dragging;
         private float dragOffset;
@@ -75,8 +81,8 @@ public class MainActivity extends Activity {
         private final RectF btnPlay = new RectF(190, 905, 530, 1015);
         private final RectF btnHelp = new RectF(190, 1035, 530, 1135);
         private final RectF btnBack = new RectF(190, 1060, 530, 1160);
-        private final RectF btnAgain = new RectF(160, 820, 560, 940);
-        private final RectF btnMenu = new RectF(160, 970, 560, 1070);
+        private final RectF btnAgain = new RectF(160, 885, 560, 995);
+        private final RectF btnMenu = new RectF(160, 1015, 560, 1115);
         private final RectF btnPause = new RectF(628, 24, 700, 96);
         private final RectF btnSound = new RectF(544, 24, 616, 96);
         private final RectF btnResume = new RectF(160, 560, 560, 680);
@@ -89,13 +95,14 @@ public class MainActivity extends Activity {
             setFocusable(true);
             prefs = c.getSharedPreferences("catchfruit", Context.MODE_PRIVATE);
             highScore = prefs.getInt("high", 0);
+            bestRankScore = prefs.getInt("bestRank", 0);
             soundOn = prefs.getBoolean("sound", true);
         }
 
         public void surfaceCreated(SurfaceHolder h) { running = true; thread = new Thread(this); thread.start(); }
         public void surfaceChanged(SurfaceHolder h, int f, int w, int ht) { }
         public void surfaceDestroyed(SurfaceHolder h) { running = false; joinThread(); }
-        void pauseGame() { if (state == PLAY) state = PAUSE; }
+        void pauseGame() { if (state == PLAY) state = PAUSE; sound.stopMusic(); }
         void resumeGame() { }
         private void joinThread() {
             if (thread != null) { try { thread.join(500); } catch (InterruptedException e) { } thread = null; }
@@ -115,6 +122,10 @@ public class MainActivity extends Activity {
             if (score > highScore) {
                 highScore = score; newRecord = true;
                 prefs.edit().putInt("high", highScore).apply();
+            }
+            if (score > bestRankScore) {
+                bestRankScore = score;
+                prefs.edit().putInt("bestRank", bestRankScore).apply();
             }
             tone(392, 160); tone(330, 160); tone(262, 260);
         }
@@ -171,6 +182,12 @@ public class MainActivity extends Activity {
 
         private void update(float dt) {
             time += dt;
+            // Nhac sanh o menu, nhac nhanh trong tran, tam dung thi tat
+            if (!soundOn || state == PAUSE) sound.stopMusic();
+            else if (state == PLAY) {
+                sound.setTempo(265 - level * 9);
+                sound.startMusic(SoundManager.MUSIC_GAME);
+            } else sound.startMusic(SoundManager.MUSIC_MENU);
             if (shake > 0) shake = Math.max(0, shake - dt * 2.2f);
             if (flashRed > 0) flashRed = Math.max(0, flashRed - dt * 1.8f);
             if (squash > 0) squash = Math.max(0, squash - dt * 5f);
@@ -264,6 +281,23 @@ public class MainActivity extends Activity {
             floatText(f.x, basketY - 95, "+" + gain + (mult > 1 ? "  x" + mult : ""),
                     f.type == 6 ? Color.rgb(230, 150, 0) : Color.rgb(35, 130, 55));
             tone(f.type == 6 ? 1318 : 720 + Math.min(500, combo * 28), 85);
+        }
+
+        private int rankIndex(int sc) {
+            int idx = 0;
+            for (int i = 0; i < RANK_AT.length; i++) if (sc >= RANK_AT[i]) idx = i;
+            return idx;
+        }
+
+        private void drawRankChip(Canvas c, float cx, float cy, int sc, boolean big) {
+            int idx = rankIndex(sc);
+            float w = big ? 340 : 196, h = big ? 64 : 46;
+            RectF r = new RectF(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2);
+            p.setColor(RANK_COLOR[idx]); c.drawRoundRect(r, h / 2, h / 2, p);
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4); p.setColor(Color.WHITE);
+            c.drawRoundRect(r, h / 2, h / 2, p); p.setStyle(Paint.Style.FILL);
+            text(c, "★ RANK " + RANK_NAME[idx].toUpperCase(), cx, cy + (big ? 14 : 10),
+                    big ? 36 : 26, Color.WHITE, true, Paint.Align.CENTER);
         }
 
         private float clamp(float v, float lo, float hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -408,6 +442,10 @@ public class MainActivity extends Activity {
             button(c, btnPlay, "CHƠI NGAY", Color.rgb(60, 170, 70));
             button(c, btnHelp, "HƯỚNG DẪN", Color.rgb(240, 150, 40));
             text(c, "Điểm cao nhất: " + highScore, W / 2, 1195, 34, Color.rgb(90, 60, 25), true, Paint.Align.CENTER);
+            drawRankChip(c, W / 2, 868, bestRankScore, false);
+            p.setColor(Color.argb(215, 255, 252, 244)); c.drawRoundRect(btnSound, 20, 20, p);
+            text(c, soundOn ? "♪" : "✕", btnSound.centerX(), btnSound.centerY() + 16, 44,
+                    soundOn ? Color.rgb(60, 150, 70) : Color.rgb(180, 60, 60), true, Paint.Align.CENTER);
             text(c, "Trương Công Huy • VTC Academy", W / 2, H - 42, 27, Color.WHITE, true, Paint.Align.CENTER);
         }
 
@@ -446,6 +484,7 @@ public class MainActivity extends Activity {
             for (int i = 0; i < Math.max(0, lives); i++) hearts.append("♥ ");
             text(c, hearts.toString(), 30, 158, 40, Color.rgb(230, 50, 80), true, Paint.Align.LEFT);
             text(c, "Cấp " + level, 690, 158, 32, Color.rgb(90, 60, 25), true, Paint.Align.RIGHT);
+            drawRankChip(c, 116, 205, score, false);
             if (starTimer > 0)
                 text(c, "SAO x2  " + (int) Math.ceil(starTimer) + "s", W / 2, 218, 38, Color.rgb(230, 150, 0), true, Paint.Align.CENTER);
             else if (combo >= 3)
@@ -471,14 +510,27 @@ public class MainActivity extends Activity {
 
         private void drawOver(Canvas c) {
             p.setColor(Color.argb(140, 20, 30, 20)); c.drawRect(0, 0, W, H, p);
-            panel(c, new RectF(80, 300, 640, 1130));
-            text(c, "HẾT MẠNG!", W / 2, 415, 60, Color.rgb(200, 70, 35), true, Paint.Align.CENTER);
-            if (newRecord) text(c, "★ KỶ LỤC MỚI! ★", W / 2, 478, 38, Color.rgb(235, 150, 0), true, Paint.Align.CENTER);
-            text(c, "Điểm của bạn", W / 2, 560, 34, Color.rgb(110, 90, 60), false, Paint.Align.CENTER);
-            text(c, String.valueOf(score), W / 2, 655, 92, Color.rgb(35, 110, 45), true, Paint.Align.CENTER);
-            text(c, "Trái đã hứng: " + caughtCount + "   •   Cấp " + level, W / 2, 712, 31, Color.rgb(70, 60, 45), false, Paint.Align.CENTER);
-            text(c, "Combo cao nhất: x" + bestCombo, W / 2, 756, 31, Color.rgb(70, 60, 45), false, Paint.Align.CENTER);
-            text(c, "Điểm cao nhất: " + highScore, W / 2, 802, 32, Color.rgb(90, 60, 25), true, Paint.Align.CENTER);
+            panel(c, new RectF(80, 270, 640, 1160));
+            text(c, "HẾT MẠNG!", W / 2, 385, 60, Color.rgb(200, 70, 35), true, Paint.Align.CENTER);
+            if (newRecord) text(c, "★ KỶ LỤC MỚI! ★", W / 2, 445, 38, Color.rgb(235, 150, 0), true, Paint.Align.CENTER);
+            text(c, "Điểm của bạn", W / 2, 515, 34, Color.rgb(110, 90, 60), false, Paint.Align.CENTER);
+            text(c, String.valueOf(score), W / 2, 605, 92, Color.rgb(35, 110, 45), true, Paint.Align.CENTER);
+            drawRankChip(c, W / 2, 670, score, true);
+            int idx = rankIndex(score);
+            if (idx < RANK_AT.length - 1) {
+                float from = RANK_AT[idx], to = RANK_AT[idx + 1];
+                float frac = Math.max(0f, Math.min(1f, (score - from) / (to - from)));
+                p.setColor(Color.rgb(225, 218, 200));
+                c.drawRoundRect(new RectF(170, 718, 550, 744), 13, 13, p);
+                p.setColor(RANK_COLOR[idx + 1]);
+                if (frac > 0.02f) c.drawRoundRect(new RectF(170, 718, 170 + 380 * frac, 744), 13, 13, p);
+                text(c, "Còn " + (RANK_AT[idx + 1] - score) + " điểm nữa lên rank " + RANK_NAME[idx + 1],
+                        W / 2, 788, 29, Color.rgb(90, 75, 55), false, Paint.Align.CENTER);
+            } else {
+                text(c, "Rank cao nhất của game!", W / 2, 760, 31, Color.rgb(200, 60, 50), true, Paint.Align.CENTER);
+            }
+            text(c, "Trái đã hứng: " + caughtCount + "   •   Combo cao nhất: x" + bestCombo + "   •   Cấp " + level,
+                    W / 2, 832, 28, Color.rgb(70, 60, 45), false, Paint.Align.CENTER);
             button(c, btnAgain, "CHƠI LẠI", Color.rgb(60, 170, 70));
             button(c, btnMenu, "VỀ MENU", Color.rgb(120, 130, 140));
         }
@@ -701,6 +753,12 @@ public class MainActivity extends Activity {
             int a = e.getActionMasked();
             if (a == MotionEvent.ACTION_DOWN) {
                 if (state == MENU) {
+                    if (btnSound.contains(x, y)) {
+                        soundOn = !soundOn;
+                        prefs.edit().putBoolean("sound", soundOn).apply();
+                        if (!soundOn) sound.stopMusic();
+                        return true;
+                    }
                     if (btnPlay.contains(x, y)) { startGame(); return true; }
                     if (btnHelp.contains(x, y)) { state = HELP; tone(660, 70); return true; }
                 } else if (state == HELP) {

@@ -69,7 +69,8 @@ bullets(s,[("Trái cây: ","Táo/Cam 10 điểm, Chuối/Dâu 15, Nho 20, Dưa h
 ("Combo: ","hứng liên tiếp không rơi để nhân điểm, tối đa x5."),
 ("Nguy hiểm: ","hứng bom mất 1 mạng; làm rơi trái cây cũng mất 1 mạng. Có 3 mạng."),
 ("Vật phẩm hỗ trợ: ","Tim +1 mạng, Sao vàng nhân đôi điểm 10 giây."),
-("Độ khó tăng dần: ","điểm càng cao cấp càng cao (400 điểm/cấp), trái rơi càng nhanh và dày hơn.")])
+("Độ khó tăng dần: ","điểm càng cao cấp càng cao (400 điểm/cấp), trái rơi càng nhanh và dày hơn."),
+("Rank theo điểm: ","Đồng → Bạc 500 → Vàng 1200 → Bạch Kim 2200 → Kim Cương 3500 → Cao Thủ 5000 → Thách Đấu 7000, có thanh tiến trình lên rank.")])
 notes(s,"Luật chơi đơn giản nhưng có chiều sâu: 6 loại trái điểm khác nhau, combo nhân điểm tới x5, bom và rơi trái làm mất mạng, tim và sao x2 hỗ trợ, độ khó tăng theo điểm.")
 #6 screenshots
 s=slide("Hình ảnh chơi game trên mobile","GAMEPLAY")
@@ -81,7 +82,7 @@ notes(s,"Ba màn hình chính của game trên điện thoại: menu, gameplay v
 s=slide("Điều khiển, hiệu ứng & âm thanh","TRẢI NGHIỆM MOBILE")
 bullets(s,[("Điều khiển cảm ứng: ","kéo ngón tay, giỏ bám theo mượt và nghiêng theo hướng di chuyển; nút tạm dừng và bật/tắt âm thanh."),
 ("Hiệu ứng: ","hạt màu khi hứng trái, nổ khi chạm bom, rung màn hình, chữ điểm bay lên, giỏ nảy khi hứng."),
-("Âm thanh: ","tiếng hứng trái cao dần theo combo, tiếng bom, tim, sao x2, lên cấp và kết thúc game."),
+("Âm thanh: ","nhạc sảnh ở menu, nhạc trong trận nhanh dần theo cấp độ; tiếng hứng trái cao dần theo combo, bom, tim, sao x2, lên cấp."),
 ("Lưu trữ: ","điểm cao nhất và cài đặt âm thanh được lưu trên máy.")],size=20)
 notes(s,"Phần trải nghiệm mobile gồm điều khiển kéo mượt, hiệu ứng hạt, rung khi nổ bom, âm thanh phản hồi theo hành động và lưu điểm cao trên máy.")
 #8 build test
