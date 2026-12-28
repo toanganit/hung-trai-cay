@@ -7,7 +7,7 @@ Cách chơi: kéo ngón tay cho cậu bé chạy qua lại hứng trái cây rơ
 Táo/cam 10 điểm, chuối/dâu 15, nho 20, dưa hấu 30, táo vàng 50.
 Hứng liên tiếp thì combo nhân điểm (tối đa x5). Né bom, đừng để rơi trái,
 nhặt tim để +1 mạng, sao vàng để nhân đôi điểm trong 10 giây.
-Điểm càng cao cấp càng cao (cứ 150 điểm lên 1 cấp), trái rơi càng nhanh và dày hơn.
+Điểm càng cao cấp càng cao (cứ 400 điểm lên 1 cấp), trái rơi càng nhanh và dày hơn.
 
 ## File trong repo
 - `app/src/.../MainActivity.java` — vòng lặp game, vẽ, chạm, tính điểm

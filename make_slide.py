@@ -69,7 +69,7 @@ bullets(s,[("Trái cây: ","Táo/Cam 10 điểm, Chuối/Dâu 15, Nho 20, Dưa h
 ("Combo: ","hứng liên tiếp không rơi để nhân điểm, tối đa x5."),
 ("Nguy hiểm: ","hứng bom mất 1 mạng; làm rơi trái cây cũng mất 1 mạng. Có 3 mạng."),
 ("Vật phẩm hỗ trợ: ","Tim +1 mạng, Sao vàng nhân đôi điểm 10 giây."),
-("Độ khó tăng dần: ","điểm càng cao cấp càng cao (150 điểm/cấp), trái rơi càng nhanh và dày hơn.")])
+("Độ khó tăng dần: ","điểm càng cao cấp càng cao (400 điểm/cấp), trái rơi càng nhanh và dày hơn.")])
 notes(s,"Luật chơi đơn giản nhưng có chiều sâu: 6 loại trái điểm khác nhau, combo nhân điểm tới x5, bom và rơi trái làm mất mạng, tim và sao x2 hỗ trợ, độ khó tăng theo điểm.")
 #6 screenshots
 s=slide("Hình ảnh chơi game trên mobile","GAMEPLAY")

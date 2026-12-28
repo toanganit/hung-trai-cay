@@ -188,9 +188,9 @@ public class MainActivity extends Activity {
 
             elapsed += dt;
             if (starTimer > 0) starTimer = Math.max(0, starTimer - dt);
-            // Cap do theo DIEM: cu 150 diem len 1 cap, trai roi nhanh ro ret
+            // Cap do theo DIEM: cu 400 diem len 1 cap, trai roi nhanh ro ret
             // va ra day hon. Chi mot dieu kien ket thuc duy nhat: het mang.
-            int newLevel = 1 + score / 150;
+            int newLevel = 1 + score / 400;
             if (newLevel > level) {
                 level = newLevel;
                 floatText(W / 2, 300, "CẤP " + level + " — NHANH HƠN!", Color.rgb(220, 90, 20));
@@ -257,7 +257,7 @@ public class MainActivity extends Activity {
                 return;
             }
             combo++; bestCombo = Math.max(bestCombo, combo); caughtCount++;
-            int mult = 1 + Math.min(4, combo / 6); // combo 6+ -> x2 ... toi da x5
+            int mult = 1 + Math.min(4, combo / 10); // combo 10+ -> x2 ... toi da x5
             int gain = POINTS[f.type] * mult * (starTimer > 0 ? 2 : 1);
             score += gain;
             burst(f.x, basketY, fruitColor(f.type), f.type == 6 ? 30 : 16);
@@ -447,9 +447,9 @@ public class MainActivity extends Activity {
             text(c, hearts.toString(), 30, 158, 40, Color.rgb(230, 50, 80), true, Paint.Align.LEFT);
             text(c, "Cấp " + level, 690, 158, 32, Color.rgb(90, 60, 25), true, Paint.Align.RIGHT);
             if (starTimer > 0)
-                text(c, "SAO x2  " + (int) Math.ceil(starTimer) + "s", W / 2, 160, 38, Color.rgb(230, 150, 0), true, Paint.Align.CENTER);
+                text(c, "SAO x2  " + (int) Math.ceil(starTimer) + "s", W / 2, 218, 38, Color.rgb(230, 150, 0), true, Paint.Align.CENTER);
             else if (combo >= 3)
-                text(c, "COMBO x" + combo, W / 2, 160, 38, Color.rgb(235, 120, 20), true, Paint.Align.CENTER);
+                text(c, "COMBO x" + combo, W / 2, 218, 38, Color.rgb(235, 120, 20), true, Paint.Align.CENTER);
             // nut tam dung / am thanh
             p.setColor(Color.argb(215, 255, 252, 244));
             c.drawRoundRect(btnSound, 20, 20, p); c.drawRoundRect(btnPause, 20, 20, p);
@@ -476,8 +476,9 @@ public class MainActivity extends Activity {
             if (newRecord) text(c, "★ KỶ LỤC MỚI! ★", W / 2, 478, 38, Color.rgb(235, 150, 0), true, Paint.Align.CENTER);
             text(c, "Điểm của bạn", W / 2, 560, 34, Color.rgb(110, 90, 60), false, Paint.Align.CENTER);
             text(c, String.valueOf(score), W / 2, 655, 92, Color.rgb(35, 110, 45), true, Paint.Align.CENTER);
-            text(c, "Trái đã hứng: " + caughtCount + "  •  Combo cao nhất: x" + bestCombo + "  •  Cấp " + level, W / 2, 725, 30, Color.rgb(70, 60, 45), false, Paint.Align.CENTER);
-            text(c, "Điểm cao nhất: " + highScore, W / 2, 778, 32, Color.rgb(90, 60, 25), true, Paint.Align.CENTER);
+            text(c, "Trái đã hứng: " + caughtCount + "   •   Cấp " + level, W / 2, 712, 31, Color.rgb(70, 60, 45), false, Paint.Align.CENTER);
+            text(c, "Combo cao nhất: x" + bestCombo, W / 2, 756, 31, Color.rgb(70, 60, 45), false, Paint.Align.CENTER);
+            text(c, "Điểm cao nhất: " + highScore, W / 2, 802, 32, Color.rgb(90, 60, 25), true, Paint.Align.CENTER);
             button(c, btnAgain, "CHƠI LẠI", Color.rgb(60, 170, 70));
             button(c, btnMenu, "VỀ MENU", Color.rgb(120, 130, 140));
         }
