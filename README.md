@@ -12,8 +12,7 @@ nhặt tim để +1 mạng, đồng hồ để +5 giây. Chơi càng lâu trái 
 - `app/src/.../MainActivity.java` — vòng lặp game, vẽ, chạm, tính điểm
 - `app/src/.../Models.java` — trái cây, hạt hiệu ứng, chữ điểm bay
 - `app/src/.../SoundManager.java` — âm thanh tự tổng hợp, không dùng file mp3
-- `Hung-Trai-Cay-CatchTheFruit.apk` — bản build cài trên Android 8.0+
-- Slide báo cáo kết môn (.pptx)
+- APK build sẵn và slide báo cáo em nộp kèm riêng (Android 8.0+)
 
 ## Ghi chú lúc làm
 - Ban đầu giỏ đi theo tay bị giật, em sửa bằng cách cho giỏ đuổi theo vị trí
