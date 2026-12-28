@@ -21,7 +21,7 @@ public class Fruit : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (resolved || !other.name == "BasketZone") return;
+        if (resolved || other.name != "BasketZone") return;
         resolved = true;
         game.OnFruitCaught(this);
         Destroy(gameObject);

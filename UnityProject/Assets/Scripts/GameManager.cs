@@ -390,7 +390,7 @@ public class GameManager : MonoBehaviour
         go.transform.localScale = Vector3.one * 0.85f;
         Rigidbody2D rb = go.AddComponent<Rigidbody2D>();
         rb.gravityScale = 0.45f + level * 0.06f;
-        rb.velocity = new Vector2(0, -(1.1f + level * 0.16f));
+        rb.linearVelocity = new Vector2(0, -(1.1f + level * 0.16f));
         rb.angularVelocity = Random.Range(-90f, 90f);
         CircleCollider2D col = go.AddComponent<CircleCollider2D>();
         col.isTrigger = true;
