@@ -14,9 +14,6 @@ Cách mở: Unity Hub -> Add project -> chọn thư mục `UnityProject` -> mở
 `Assets/Scenes/Main.unity` -> bấm Play. Build APK: File -> Build Settings ->
 Android -> Build. APK chơi ngay nộp kèm riêng qua Drive.
 
-Thư mục `app/` là bản Android native viết thêm để chơi thử nhanh trên điện thoại
-khi chưa build Unity, logic giống hệt bản Unity.
-
 ---
 Game kết thúc môn của em — Trương Công Huy, VTC Academy.
 Thầy gợi ý làm game catch the fruit trên mobile nên em làm theo đúng đề tài này.
@@ -31,9 +28,7 @@ Kim Cương (3500), Cao Thủ (5000), Thách Đấu (7000). Rank cao nhất đư
 Có nhạc sảnh ở menu và nhạc trong trận nhẹ nhàng, tắt/bật bằng nút nốt nhạc.
 
 ## File trong repo
-- `app/src/.../MainActivity.java` — vòng lặp game, vẽ, chạm, tính điểm
-- `app/src/.../Models.java` — trái cây, hạt hiệu ứng, chữ điểm bay
-- `app/src/.../SoundManager.java` — âm thanh tự tổng hợp, không dùng file mp3
+- `UnityProject/` — toàn bộ source game Unity (scene + script C#)
 - APK build sẵn và slide báo cáo em nộp kèm riêng (Android 8.0+)
 
 ## Ghi chú lúc làm
